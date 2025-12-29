@@ -19,16 +19,25 @@ function Challenge({ challenge, onNext }) {
     }
   };
 
+  const getTypeText = (type) => {
+    switch(type) {
+      case 'light': return 'خفيف';
+      case 'romantic': return 'رومانسي';
+      case 'deep': return 'عميق';
+      default: return 'تحدي';
+    }
+  };
+
   return (
     <div className="container fade-in">
       <div className="challenge-header">
-        <h2 className="challenge-title">Challenge Time!</h2>
+        <h2 className="challenge-title">وقت التحدي!</h2>
       </div>
 
       <div className="challenge-card card" style={{ borderColor: getTypeColor(challenge.type) }}>
         <div className="challenge-type-badge" style={{ background: getTypeColor(challenge.type) }}>
           <span className="type-emoji">{getTypeEmoji(challenge.type)}</span>
-          <span className="type-text">{challenge.type}</span>
+          <span className="type-text">{getTypeText(challenge.type)}</span>
         </div>
         
         <div className="challenge-text">
@@ -37,11 +46,11 @@ function Challenge({ challenge, onNext }) {
       </div>
 
       <div className="challenge-instructions fade-in">
-        <p>Complete this challenge together, then continue to the next round.</p>
+        <p>أكملوا هذا التحدي معاً، ثم انتقلوا إلى الجولة التالية.</p>
       </div>
 
       <button className="btn" onClick={onNext}>
-        Next Round
+        الجولة التالية
       </button>
     </div>
   );
